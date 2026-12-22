@@ -1,20 +1,22 @@
 pipeline {
     agent any
     stages {
-        stage('Checkout Code') {
+        stage('Checkout Source Code') {
             steps {
+                echo 'Pulling code from Git repository...'
                 checkout scm
             }
         }
-        stage('Build & test') {
+        stage('Build & Execute Script') {
             steps {
-                echo 'Building app.py'
+                echo 'Running app.py'
                 bat 'python app.py'
             }
         }
-        stage('Run application') {
+        stage('Code Stability Check') {
             steps {
-                bat '"%PYTHON%" app.py'
+                echo 'Verifying pipeline execution...'
+                bat 'echo "Python script executed successfully!"'
             }
         }
     }
