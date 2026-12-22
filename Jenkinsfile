@@ -13,7 +13,7 @@ pipeline {
                 bat 'python app.py'
             }
         }
-        stage('Code Stability Check') {
+        stage('Code verify') {
             steps {
                 echo 'Verifying pipeline execution'
                 bat 'echo "Python script executed successfully"'
@@ -21,7 +21,7 @@ pipeline {
         }
     }
     post {
-        success { echo 'CI Pipeline completed successfully!' }
+        success { echo 'CI Pipeline completed successfully' }
         failure { echo 'Pipeline failed' }
     }
 }
