@@ -1,29 +1,25 @@
-pipeline{
-  agent any
-  experiment{
-    PYTHON = 'C:/Users/STUDENT/AppData/Local/Programs/Python/Python313/python.exe'
-    stages{
-      stage('1.Checkout code'){
-        step{
-          Checkout SCM
+pipeline {
+    agent any
+    stages {
+        stage('Checkout Code') {
+            steps {
+                checkout scm
+            }
         }
-      }
-      stage('2.Build and test application'){
-        step{
-          echo 'Building application'
-          bat '"%PYTHON%" -m py_compile app.py'
+        stage('Build & test') {
+            steps {
+                echo 'Building app.py'
+                bat 'python app.py'
+            }
         }
-      }
-      stage('3.Run application'){
-        step{
-          bat '"%PYTHON%" app.py'
+        stage('Run application') {
+            steps {
+                bat '"%PYTHON%" app.py'
+            }
         }
-      }
     }
-    post{
-      success{
-        echo 'CI pipeline created successfully'
-      }
-      failure{ echo 'CI pipeline failed'}
+    post {
+        success { echo 'CI Pipeline completed successfully!' }
+        failure { echo 'Pipeline failed' }
     }
-  }
+}
