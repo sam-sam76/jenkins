@@ -1,1 +1,1 @@
-print("Samanvi")
+print("Sam")
