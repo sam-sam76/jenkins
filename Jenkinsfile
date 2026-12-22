@@ -3,11 +3,11 @@ pipeline {
     stages {
         stage('Checkout Source Code') {
             steps {
-                echo 'Pulling code from Git repository...'
+                echo 'Pulling code from Git repository'
                 checkout scm
             }
         }
-        stage('Build & Execute Script') {
+        stage('Build & test') {
             steps {
                 echo 'Running app.py'
                 bat 'python app.py'
@@ -15,8 +15,8 @@ pipeline {
         }
         stage('Code Stability Check') {
             steps {
-                echo 'Verifying pipeline execution...'
-                bat 'echo "Python script executed successfully!"'
+                echo 'Verifying pipeline execution'
+                bat 'echo "Python script executed successfully"'
             }
         }
     }
