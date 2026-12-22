@@ -1,7 +1,7 @@
 pipeline{
   agent any
   experiment{
-    PYTHON = 'C:\Users\STUDENT\AppData\Local\Programs\Python\Python313\python.exe'
+    PYTHON = 'C:/Users/STUDENT/AppData/Local/Programs/Python/Python313/python.exe'
     stages{
       stage('1.Checkout code'){
         step{
